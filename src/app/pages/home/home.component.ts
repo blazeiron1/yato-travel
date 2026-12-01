@@ -1,6 +1,7 @@
 import { Component, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { TranslationService } from '../../services/translation.service';
 
 @Component({
   selector: 'app-home',
@@ -21,6 +22,10 @@ export class HomeComponent implements AfterViewInit {
   };
   submitted = false;
   submitting = false;
+
+  constructor(public ts: TranslationService) {}
+
+  get t() { return this.ts.t(); }
 
   scrollTo(id: string): void {
     const el = document.getElementById(id);

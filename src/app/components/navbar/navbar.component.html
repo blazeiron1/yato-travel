@@ -6,25 +6,55 @@
     </a>
 
     <div class="nav-links">
-      <a (click)="scrollTo('services')">Services</a>
-      <a (click)="scrollTo('why-yato')">Why YATO</a>
-      <a (click)="scrollTo('approach')">Our Approach</a>
-      <a (click)="scrollTo('about')">About</a>
-      <a (click)="scrollTo('contact')">Contact</a>
-      <a (click)="scrollTo('contact')" class="nav-cta">Work With YATO</a>
+      <a (click)="scrollTo('services')">{{ t.nav.services }}</a>
+      <a (click)="scrollTo('why-yato')">{{ t.nav.whyYato }}</a>
+      <a (click)="scrollTo('approach')">{{ t.nav.approach }}</a>
+      <a (click)="scrollTo('about')">{{ t.nav.about }}</a>
+      <a (click)="scrollTo('contact')">{{ t.nav.contact }}</a>
+
+      <div class="lang-switcher" (click)="$event.stopPropagation()">
+        <button class="lang-btn" (click)="toggleLang()" [attr.aria-label]="t.nav.menu">
+          <span class="lang-current">{{ currentLang | uppercase }}</span>
+          <svg class="lang-caret" [class.open]="langOpen" viewBox="0 0 10 6" fill="none">
+            <path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <div class="lang-dropdown" [class.open]="langOpen">
+          <button [class.active]="currentLang === 'en'" (click)="setLang('en')">EN — English</button>
+          <button [class.active]="currentLang === 'mk'" (click)="setLang('mk')">MK — Macedonian</button>
+          <button [class.active]="currentLang === 'sr'" (click)="setLang('sr')">SR — Serbian</button>
+        </div>
+      </div>
+
+      <a (click)="scrollTo('contact')" class="nav-cta">{{ t.nav.cta }}</a>
     </div>
 
-    <button class="hamburger" (click)="toggleMenu()" [class.open]="menuOpen" aria-label="Menu">
-      <span></span><span></span><span></span>
-    </button>
+    <div class="nav-right-mobile">
+      <div class="lang-switcher" (click)="$event.stopPropagation()">
+        <button class="lang-btn" (click)="toggleLang()">
+          <span class="lang-current">{{ currentLang | uppercase }}</span>
+          <svg class="lang-caret" [class.open]="langOpen" viewBox="0 0 10 6" fill="none">
+            <path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <div class="lang-dropdown lang-dropdown-mobile" [class.open]="langOpen">
+          <button [class.active]="currentLang === 'en'" (click)="setLang('en')">EN — English</button>
+          <button [class.active]="currentLang === 'mk'" (click)="setLang('mk')">MK — Macedonian</button>
+          <button [class.active]="currentLang === 'sr'" (click)="setLang('sr')">SR — Serbian</button>
+        </div>
+      </div>
+      <button class="hamburger" (click)="toggleMenu()" [class.open]="menuOpen" [attr.aria-label]="t.nav.menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
   </div>
 
   <div class="mobile-menu" [class.open]="menuOpen">
-    <a (click)="scrollTo('services')">Services</a>
-    <a (click)="scrollTo('why-yato')">Why YATO</a>
-    <a (click)="scrollTo('approach')">Our Approach</a>
-    <a (click)="scrollTo('about')">About</a>
-    <a (click)="scrollTo('contact')">Contact</a>
-    <a (click)="scrollTo('contact')" class="mobile-cta">Work With YATO</a>
+    <a (click)="scrollTo('services')">{{ t.nav.services }}</a>
+    <a (click)="scrollTo('why-yato')">{{ t.nav.whyYato }}</a>
+    <a (click)="scrollTo('approach')">{{ t.nav.approach }}</a>
+    <a (click)="scrollTo('about')">{{ t.nav.about }}</a>
+    <a (click)="scrollTo('contact')">{{ t.nav.contact }}</a>
+    <a (click)="scrollTo('contact')" class="mobile-cta">{{ t.nav.cta }}</a>
   </div>
 </nav>

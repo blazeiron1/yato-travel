@@ -127,6 +127,95 @@
   color: #fff !important;
 }
 
+/* Language switcher */
+.lang-switcher {
+  position: relative;
+}
+
+.lang-btn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px 6px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  color: rgba(255,255,255,0.85);
+  transition: color 0.2s ease;
+}
+
+.lang-btn:hover { color: #DBC3A5; }
+
+.navbar.scrolled .lang-btn { color: rgba(47,74,60,0.75); }
+.navbar.scrolled .lang-btn:hover { color: #2F4A3C; }
+
+.lang-current { text-transform: uppercase; }
+
+.lang-caret {
+  width: 10px;
+  height: 6px;
+  transition: transform 0.25s ease;
+  flex-shrink: 0;
+}
+.lang-caret.open { transform: rotate(180deg); }
+
+.lang-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+  min-width: 170px;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(-6px);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 10;
+}
+
+.lang-dropdown.open {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: all;
+}
+
+.lang-dropdown button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  padding: 11px 16px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  color: rgba(47,74,60,0.75);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.lang-dropdown button:hover { background: #F3F2EE; color: #2F4A3C; }
+.lang-dropdown button.active { color: #B08D57; }
+
+/* Mobile nav right (lang + hamburger) */
+.nav-right-mobile {
+  display: none;
+  align-items: center;
+  gap: 8px;
+}
+
+.lang-dropdown-mobile {
+  right: 0;
+  top: calc(100% + 10px);
+}
+
 /* Hamburger */
 .hamburger {
   display: none;
@@ -163,7 +252,7 @@
 }
 
 .mobile-menu.open {
-  max-height: 400px;
+  max-height: 500px;
   padding: 24px;
 }
 
@@ -190,9 +279,10 @@
 }
 
 @media (max-width: 900px) {
-  .nav-links  { display: none; }
-  .hamburger  { display: flex; }
-  .mobile-menu { display: flex; }
+  .nav-links    { display: none; }
+  .hamburger    { display: flex; }
+  .mobile-menu  { display: flex; }
+  .nav-right-mobile { display: flex; }
 }
 
 @media (max-width: 600px) {

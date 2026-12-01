@@ -40,6 +40,10 @@
 
 .hero-title em { font-style: normal; color: #fff; }
 
+.hero-title--compact {
+  font-size: clamp(36px, 5vw, 68px);
+}
+
 .hero-sub {
   font-size: 13px;
   font-weight: 400;
@@ -758,6 +762,7 @@ blockquote {
   /* Hero */
   .hero                       { min-height: 100svh; }
   .hero-title                 { font-size: 44px; margin: 12px 0 20px; }
+  .hero-title--compact        { font-size: 32px; }
   .hero-sub                   { font-size: 12px; margin-bottom: 28px; }
 
   /* Service cards */

@@ -2,32 +2,32 @@
   <div class="footer-main container">
     <div class="footer-brand">
       <img class="footer-logo-img" src="assets/yato-logo-notagline-white-copper.png" alt="YATO Travel">
-      <p class="footer-sub">Boutique DMC<br>North Macedonia & The Balkans</p>
+      <p class="footer-sub" [innerHTML]="t.footer.sub"></p>
     </div>
 
     <div class="footer-links">
-      <h4>Navigate</h4>
-      <a (click)="scrollTo('hero')">Home</a>
-      <a (click)="scrollTo('services')">Services</a>
-      <a (click)="scrollTo('why-yato')">Why YATO</a>
-      <a (click)="scrollTo('approach')">Our Approach</a>
-      <a (click)="scrollTo('about')">About</a>
-      <a (click)="scrollTo('contact')">Contact</a>
+      <h4>{{ t.footer.navigate }}</h4>
+      <a (click)="scrollTo('hero')">{{ t.footer.home }}</a>
+      <a (click)="scrollTo('services')">{{ t.footer.services }}</a>
+      <a (click)="scrollTo('why-yato')">{{ t.footer.whyYato }}</a>
+      <a (click)="scrollTo('approach')">{{ t.footer.approach }}</a>
+      <a (click)="scrollTo('about')">{{ t.footer.about }}</a>
+      <a (click)="scrollTo('contact')">{{ t.footer.contact }}</a>
     </div>
 
     <div class="footer-contact">
-      <h4>Get In Touch</h4>
+      <h4>{{ t.footer.getInTouch }}</h4>
       <p>+389 71 229 303</p>
       <p>info&#64;yatotravel.com</p>
       <p>Ohrid, North Macedonia</p>
       <div class="footer-divider"></div>
-      <a class="footer-cta" (click)="scrollTo('contact')">Request a Programme →</a>
+      <a class="footer-cta" (click)="scrollTo('contact')">{{ t.footer.request }}</a>
     </div>
   </div>
 
   <div class="footer-bottom container">
-    <span>© 2026 YATO.TRAVEL</span>
-    <span class="footer-center">Boutique DMC | North Macedonia & The Balkans</span>
-    <span>Go Together. Feel Free.</span>
+    <span>{{ t.footer.copyright }}</span>
+    <span class="footer-center">{{ t.footer.center }}</span>
+    <span>{{ t.footer.tagline }}</span>
   </div>
 </footer>
